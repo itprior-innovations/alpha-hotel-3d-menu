@@ -184,3 +184,7 @@ function tilt(box,ph){let tx=0,ty=0,cx=0,cy=0;const set=(a,b)=>{tx=a;ty=b};box.a
 const mo=new MutationObserver(()=>{const d=document.getElementById('det');if(!d||d.hidden)return;const s=d.querySelector('.dst');if(!s||s.classList.contains('cine'))return;const ph=s.querySelector('.ph');if(!ph)return;s.classList.add('cine');emb(s);tilt(s,ph)});
 mo.observe(document.body,{childList:true,subtree:true});
 })();
+(function(){const s=document.createElement('style');s.textContent='.tabs.more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}';document.head.append(s);
+const upd=()=>{document.querySelectorAll('.tabs').forEach(t=>t.classList.toggle('more',t.scrollWidth-t.clientWidth-t.scrollLeft>6))};
+document.addEventListener('scroll',e=>{if(e.target&&e.target.classList&&e.target.classList.contains('tabs'))upd()},true);
+new MutationObserver(()=>requestAnimationFrame(upd)).observe(document.body,{childList:true,subtree:true});addEventListener('resize',upd);setTimeout(upd,300)})();
