@@ -142,7 +142,7 @@ st.textContent=`#app{position:relative;overflow:hidden}
 #book{position:absolute!important;left:0;right:0;top:0;bottom:0;z-index:1}
 .paper{box-sizing:border-box;padding-top:var(--gh,300px)!important}
 .topbar,.hero,.b3n{position:relative!important;z-index:20;transition:transform .28s ease}
-.topbar{position:relative!important}
+.topbar{position:relative!important}.topbar::after{content:'';position:absolute;left:0;right:0;top:100%;height:34px;background:linear-gradient(#2b170b,#2b170bbb 35%,#2b170b00);pointer-events:none;z-index:25}
 .hero{max-height:none!important;height:110px!important;margin:8px 12px 4px!important}
 .hero.hmin{max-height:none!important;opacity:1!important;margin:8px 12px 4px!important}
 .topbar.min header{max-height:64px!important;opacity:1!important;padding-top:inherit!important;padding-bottom:inherit!important}
@@ -195,7 +195,7 @@ new MutationObserver(()=>requestAnimationFrame(upd)).observe(document.body,{chil
 const MAP={'Chicken Biryani':'b','Chicken Fry 4 Pcs':'c','Chicken Fry Wet':'c','Pudina Chicken Fry (4 Pc)':'c'};
 const CR={b:'Pexels (free licence): chicken biryani on banana leaf',c:'Pexels (free licence): fried chicken, plated',f:'Pexels (free licence): fish frying'};
 const st=document.createElement('style');st.textContent='@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07)}}#det .cine .ph>*{animation:kb 8s ease-in-out infinite alternate}#det .cvid{position:relative;width:min(78vw,300px);aspect-ratio:1;border-radius:50%;overflow:hidden;margin:auto;box-shadow:0 40px 60px -20px #000c,0 0 0 6px #f6ecd622;z-index:2}#det .cvid video{width:100%;height:100%;object-fit:cover;display:block}#det .ccr{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:11px sans-serif;color:#f6ecd699;z-index:3}';document.head.append(st);
-addEventListener('load',()=>setTimeout(()=>['b','c','s'].forEach(k=>{const s=document.createElement('script');s.src='clip_'+k+'.js?v=20261129k';s.async=true;document.head.append(s)}),800));
+addEventListener('load',()=>setTimeout(()=>['b','c','s'].forEach(k=>{const s=document.createElement('script');s.src='clip_'+k+'.js?v=20261129l';s.async=true;document.head.append(s)}),800));
 const mo=new MutationObserver(()=>{const d=document.getElementById('det');if(!d||d.hidden)return;const s=d.querySelector('.dst.cine');if(!s||s.querySelector('.cvid'))return;const h=d.querySelector('h2');if(!h)return;const k=MAP[h.textContent.trim()];const src=k&&window.CLIPS&&CLIPS[k];if(!src)return;const ph=s.querySelector('.ph');if(!ph)return;const w=document.createElement('div');w.className='cvid';const v=document.createElement('video');v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute('playsinline','');v.src=src;w.append(v);ph.style.display='none';ph.after(w);s.insertAdjacentHTML('beforeend','<div class="ccr">'+CR[k]+'</div>');v.play().catch(()=>{})});
 mo.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','class']});
 })();
